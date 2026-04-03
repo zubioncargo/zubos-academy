@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZubOS Academy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --bg:#f8f9fb;
+  --surface:#ffffff;
+  --surface2:#f1f3f7;
+  --border:#e4e7ed;
+  --border2:#d0d5df;
+  --ink:#0f1117;
+  --ink2:#3d4456;
+  --ink3:#6b7280;
+  --accent:#2563eb;
+  --accent-light:#eff4ff;
+  --accent-hover:#1d4ed8;
+  --orange:#d4500a;
+  --orange-light:#fff4ef;
+  --green:#16a34a;
+  --green-light:#f0fdf4;
+  --amber:#d97706;
+  --amber-light:#fffbeb;
+  --red:#dc2626;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --shadow:0 4px 12px rgba(0,0,0,0.07),0 1px 3px rgba(0,0,0,0.05);
+  --shadow-lg:0 12px 32px rgba(0,0,0,0.10),0 2px 8px rgba(0,0,0,0.06);
+  --radius:8px;
+  --radius-lg:12px;
+  --radius-xl:16px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:var(--ink);background:var(--bg);line-height:1.6;overflow-x:hidden}
+
+.hidden{display:none!important}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.2px}
+.badge-blue{background:var(--accent-light);color:var(--accent)}
+.badge-green{background:var(--green-light);color:var(--green)}
+.badge-orange{background:var(--orange-light);color:var(--orange)}
+.badge-amber{background:var(--amber-light);color:var(--amber)}
+.badge-gray{background:var(--surface2);color:var(--ink3)}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500;background:var(--surface2);color:var(--ink3);font-family:'JetBrains Mono',monospace}
+
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* NAV */
+.site-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 48px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.site-logo{display:flex;align-items:center;gap:8px}
+.site-logo .wordmark{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-0.4px}
+.site-logo .wordmark em{color:var(--orange);font-style:normal}
+.site-logo .pill{font-size:10px;font-weight:600;background:var(--accent-light);color:var(--accent);padding:2px 8px;border-radius:20px;font-family:'JetBrains Mono',monospace;letter-spacing:0.5px}
+.site-nav-links{display:flex;gap:28px;align-items:center}
+.site-nav-links a{font-size:13px;font-weight:500;color:var(--ink3);text-decoration:none;transition:color .15s;cursor:pointer}
+.site-nav-links a:hover{color:var(--ink)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:var(--radius);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;border:none;cursor:pointer;transition:all .15s;letter-spacing:0.1px;white-space:nowrap}
+.btn-ghost{background:transparent;color:var(--ink2);border:1px solid var(--border2)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,99,235,0.3)}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-orange:hover{background:#b83e00;transform:translateY(-1px)}
+.btn-lg{padding:12px 28px;font-size:15px;border-radius:var(--radius-lg)}
+.btn-xl{padding:15px 36px;font-size:16px;border-radius:var(--radius-lg)}
+
+/* HERO */
+.hero-section{background:#fff;padding:80px 48px 0;overflow:hidden;position:relative}
+.hero-section::before{content:'';position:absolute;top:0;left:0;right:0;height:100%;background:linear-gradient(135deg,#f8f9fb 0%,#fff 50%,#eff4ff 100%);z-index:0}
+.hero-inner{max-width:1080px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-light);border:1px solid rgba(37,99,235,0.15);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;color:var(--accent);margin-bottom:20px;font-family:'JetBrains Mono',monospace;letter-spacing:0.5px}
+.hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero-section h1{font-size:clamp(36px,4vw,54px);font-weight:800;line-height:1.08;letter-spacing:-1.5px;margin-bottom:20px;color:var(--ink)}
+.hero-section h1 span{color:var(--orange)}
+.hero-desc{font-size:16px;color:var(--ink3);line-height:1.75;margin-bottom:32px;font-weight:400;max-width:480px}
+.hero-cta-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:40px}
+.hero-social-proof{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink3)}
+.avatars{display:flex}
+.avatars .av{width:28px;height:28px;border-radius:50%;border:2px solid #fff;margin-left:-6px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.avatars .av:first-child{margin-left:0}
+.hero-visual{position:relative;padding-bottom:40px}
+.app-mockup{background:#fff;border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);overflow:hidden}
+.mockup-bar{height:36px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 14px;gap:6px}
+.mockup-dot{width:9px;height:9px;border-radius:50%}
+.mockup-screen{padding:16px}
+.mockup-header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mockup-title{font-size:13px;font-weight:700}
+.mockup-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.mockup-metric{background:var(--surface2);border-radius:8px;padding:10px;text-align:center}
+.mockup-metric .mv{font-size:18px;font-weight:800;color:var(--ink);line-height:1}
+.mockup-metric .ml{font-size:10px;color:var(--ink3);margin-top:2px;font-family:'JetBrains Mono',monospace}
+.mockup-metric .md{font-size:10px;color:var(--green);font-weight:600}
+.progress-list{display:flex;flex-direction:column;gap:8px}
+.prog-item{display:flex;align-items:center;gap:10px}
+.prog-name{font-size:12px;font-weight:500;min-width:120px;color:var(--ink2)}
+.prog-bar{flex:1;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px}
+.prog-val{font-size:11px;color:var(--ink3);min-width:32px;text-align:right;font-family:'JetBrains Mono',monospace}
+.floating-card{position:absolute;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:12px 16px;font-size:12px;font-weight:600}
+.fc1{bottom:20px;left:-24px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.fc2{top:-8px;right:-16px;text-align:center}
+
+/* FEATURES */
+.features-section{padding:80px 48px;background:var(--bg)}
+.features-inner{max-width:1080px;margin:0 auto}
+.section-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-family:'JetBrains Mono',monospace}
+.section-title{font-size:clamp(26px,3vw,40px);font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:12px}
+.section-sub{font-size:15px;color:var(--ink3);max-width:520px;line-height:1.7;margin-bottom:48px;font-weight:400}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;transition:all .2s}
+.feat-card:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-2px)}
+.feat-icon{width:40px;height:40px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px}
+.feat-title{font-size:15px;font-weight:700;margin-bottom:6px}
+.feat-text{font-size:13px;color:var(--ink3);line-height:1.7}
+
+/* PRODUCTS */
+.products-section{padding:80px 48px;background:#fff}
+.products-inner{max-width:1080px;margin:0 auto}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+.prod-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;transition:all .2s;display:flex;flex-direction:column}
+.prod-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+.prod-card.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.prod-card-header{padding:24px 24px 0}
+.prod-card-body{padding:0 24px 24px;flex:1;display:flex;flex-direction:column}
+.prod-featured-bar{background:var(--accent);color:#fff;text-align:center;padding:7px;font-size:11px;font-weight:700;letter-spacing:1px;font-family:'JetBrains Mono',monospace}
+.prod-icon-wrap{width:48px;height:48px;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+.prod-name{font-size:18px;font-weight:800;letter-spacing:-0.3px;margin-bottom:6px}
+.prod-tagline{font-size:13px;color:var(--ink3);line-height:1.6;margin-bottom:20px}
+.prod-divider{height:1px;background:var(--border);margin-bottom:16px}
+.prod-inc-title{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-family:'JetBrains Mono',monospace}
+.prod-inc-list{list-style:none;margin-bottom:20px;flex:1}
+.prod-inc-item{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--surface2);line-height:1.5}
+.prod-inc-item:last-child{border-bottom:none}
+.prod-inc-item .check{color:var(--green);flex-shrink:0;font-size:12px;margin-top:2px;font-weight:700}
+.prod-price-wrap{margin-bottom:16px}
+.prod-price{font-size:40px;font-weight:800;letter-spacing:-1px;line-height:1;color:var(--ink)}
+.prod-price-was{font-size:15px;color:var(--ink3);text-decoration:line-through;margin-left:6px}
+.prod-price-note{font-size:11px;color:var(--ink3);margin-top:3px;font-family:'JetBrains Mono',monospace}
+
+/* TESTIMONIALS */
+.testi-section{padding:80px 48px;background:var(--bg)}
+.testi-inner{max-width:1080px;margin:0 auto}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.testi-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px}
+.testi-stars{color:#f59e0b;font-size:14px;margin-bottom:12px;letter-spacing:2px}
+.testi-text{font-size:14px;color:var(--ink2);line-height:1.7;margin-bottom:16px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.testi-name{font-size:13px;font-weight:700}
+.testi-role{font-size:11px;color:var(--ink3);font-family:'JetBrains Mono',monospace}
+
+/* CTA */
+.cta-banner{padding:72px 48px;background:linear-gradient(135deg,var(--ink) 0%,#1a1f36 100%);text-align:center}
+.cta-banner h2{font-size:clamp(28px,3.5vw,44px);font-weight:800;letter-spacing:-1px;color:#fff;margin-bottom:12px}
+.cta-banner p{font-size:16px;color:rgba(255,255,255,0.55);max-width:480px;margin:0 auto 36px;line-height:1.7}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+.site-footer{padding:40px 48px;border-top:1px solid var(--border);background:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.sf-links{display:flex;gap:24px}
+.sf-links a{font-size:13px;color:var(--ink3);text-decoration:none;cursor:pointer}
+.sf-links a:hover{color:var(--accent)}
+
+/* AUTH */
+.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:24px}
+.auth-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);width:100%;max-width:420px;padding:40px}
+.auth-logo{text-align:center;margin-bottom:28px}
+.auth-logo .mark{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-0.5px}
+.auth-logo .mark em{color:var(--orange);font-style:normal}
+.auth-logo .sub{font-size:10px;font-weight:600;color:var(--ink3);letter-spacing:2px;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-top:2px}
+.auth-title{font-size:22px;font-weight:800;letter-spacing:-0.5px;margin-bottom:4px}
+.auth-sub{font-size:13px;color:var(--ink3);margin-bottom:24px;line-height:1.6}
+.field-group{margin-bottom:14px}
+.field-group label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:5px}
+.field-group input{width:100%;padding:10px 12px;border:1px solid var(--border2);border-radius:var(--radius);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:var(--ink);outline:none;transition:border-color .15s;background:#fff}
+.field-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,0.08)}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:20px 0;font-size:12px;color:var(--ink3)}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.auth-footer{text-align:center;margin-top:20px;font-size:13px;color:var(--ink3)}
+.auth-footer a{color:var(--accent);font-weight:600;cursor:pointer;text-decoration:none}
+.demo-accounts{background:var(--surface2);border-radius:var(--radius);padding:12px;margin-bottom:20px}
+.demo-title{font-size:10px;font-weight:700;color:var(--ink3);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-family:'JetBrains Mono',monospace}
+.demo-btn{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;background:#fff;border:1px solid var(--border);border-radius:6px;cursor:pointer;margin-bottom:5px;transition:border-color .15s;width:100%}
+.demo-btn:last-child{margin-bottom:0}
+.demo-btn:hover{border-color:var(--accent)}
+.demo-btn-name{font-size:12px;font-weight:600}
+.demo-btn-email{font-size:11px;color:var(--ink3);font-family:'JetBrains Mono',monospace}
+
+/* APP SHELL */
+.app-shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.sidebar{background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar-logo{padding:18px 20px 12px;border-bottom:1px solid var(--border)}
+.sidebar-logo .mark{font-size:16px;font-weight:800;letter-spacing:-0.3px}
+.sidebar-logo .mark em{color:var(--orange);font-style:normal}
+.sidebar-logo .sub{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);font-family:'JetBrains Mono',monospace;margin-top:1px}
+.sidebar-section{padding:16px 12px 8px}
+.sidebar-section-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);padding:0 8px;margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius);cursor:pointer;transition:all .15s;font-size:13px;font-weight:500;color:var(--ink3);margin-bottom:1px}
+.nav-item:hover{background:var(--surface2);color:var(--ink)}
+.nav-item.active{background:var(--accent-light);color:var(--accent);font-weight:600}
+.nav-item .ni-icon{width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.nav-item .ni-badge{margin-left:auto;background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px}
+.sidebar-footer{margin-top:auto;padding:14px 12px;border-top:1px solid var(--border)}
+.user-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius);cursor:pointer;transition:background .15s}
+.user-row:hover{background:var(--surface2)}
+.user-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.user-name{font-size:12px;font-weight:600;line-height:1.2}
+.user-plan{font-size:10px;color:var(--ink3);font-family:'JetBrains Mono',monospace}
+.user-more{margin-left:auto;color:var(--ink3);font-size:16px}
+
+/* TOPBAR */
+.app-main{display:flex;flex-direction:column;min-height:100vh;background:var(--bg)}
+.app-topbar{height:56px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:50}
+.topbar-left{display:flex;align-items:center;gap:8px}
+.breadcrumb{font-size:13px;color:var(--ink3);display:flex;align-items:center;gap:6px}
+.breadcrumb .current{font-weight:600;color:var(--ink)}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.icon-btn{width:34px;height:34px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:#fff;cursor:pointer;transition:all .15s;font-size:15px;color:var(--ink2)}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+.notif-dot{position:relative}
+.notif-dot::after{content:'';position:absolute;top:6px;right:6px;width:6px;height:6px;background:var(--red);border-radius:50%;border:1.5px solid #fff}
+
+/* CONTENT */
+.app-content{padding:28px;flex:1}
+.page-header{margin-bottom:24px}
+.page-title{font-size:22px;font-weight:800;letter-spacing:-0.5px;margin-bottom:4px}
+.page-subtitle{font-size:13px;color:var(--ink3)}
+
+/* DASHBOARD */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px}
+.stat-label{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:8px;font-family:'JetBrains Mono',monospace}
+.stat-value{font-size:26px;font-weight:800;letter-spacing:-0.5px;line-height:1;margin-bottom:6px}
+.stat-delta{font-size:12px;font-weight:600;display:flex;align-items:center;gap:4px}
+.delta-up{color:var(--green)}
+.content-grid{display:grid;grid-template-columns:1fr 320px;gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg)}
+.card-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:14px;font-weight:700}
+.card-body{padding:20px}
+.card-footer{padding:12px 20px;border-top:1px solid var(--border);display:flex;justify-content:center}
+.activity-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--surface2)}
+.activity-item:last-child{border-bottom:none}
+.act-icon{width:32px;height:32px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.act-text{flex:1}
+.act-title{font-size:13px;font-weight:600;margin-bottom:2px}
+.act-sub{font-size:12px;color:var(--ink3)}
+.act-time{font-size:11px;color:var(--ink3);font-family:'JetBrains Mono',monospace;flex-shrink:0;margin-top:2px}
+.progress-item{padding:12px 0;border-bottom:1px solid var(--surface2)}
+.progress-item:last-child{border-bottom:none}
+.pi-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pi-name{font-size:13px;font-weight:600}
+.pi-meta{font-size:11px;color:var(--ink3);font-family:'JetBrains Mono',monospace}
+.pi-bar{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.pi-fill{height:100%;border-radius:3px}
+
+/* COURSES */
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.course-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all .2s}
+.course-card:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:var(--accent)}
+.course-thumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative}
+.course-body{padding:16px}
+.course-name{font-size:14px;font-weight:700;margin-bottom:4px}
+.course-desc{font-size:12px;color:var(--ink3);line-height:1.6;margin-bottom:12px}
+.course-meta{display:flex;align-items:center;justify-content:space-between}
+.course-prog-wrap{display:flex;align-items:center;gap:8px;flex:1;margin-right:12px}
+.course-prog-bar{flex:1;height:4px;background:var(--surface2);border-radius:2px;overflow:hidden}
+.course-prog-fill{height:100%;background:var(--accent);border-radius:2px}
+.course-prog-label{font-size:11px;color:var(--ink3);font-family:'JetBrains Mono',monospace;white-space:nowrap}
+
+/* LESSON VIEWER */
+.lesson-layout{display:grid;grid-template-columns:1fr 300px;gap:20px}
+.video-player{background:var(--ink);border-radius:var(--radius-lg);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer}
+.play-btn{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;transition:all .2s}
+.video-player:hover .play-btn{background:var(--accent);border-color:var(--accent);transform:scale(1.05)}
+.video-label{position:absolute;bottom:14px;left:14px;background:rgba(0,0,0,0.6);color:#fff;font-size:11px;padding:4px 10px;border-radius:20px;font-family:'JetBrains Mono',monospace}
+.lesson-info{margin-top:16px}
+.lesson-title{font-size:18px;font-weight:800;letter-spacing:-0.3px;margin-bottom:8px}
+.lesson-desc{font-size:14px;color:var(--ink3);line-height:1.7;margin-bottom:16px}
+.lesson-tags{display:flex;gap:6px;flex-wrap:wrap}
+.module-list{display:flex;flex-direction:column;gap:2px}
+.module-header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--surface2);border-radius:var(--radius);cursor:pointer;margin-top:8px}
+.module-header:first-child{margin-top:0}
+.mh-title{font-size:12px;font-weight:700}
+.mh-count{font-size:10px;color:var(--ink3);font-family:'JetBrains Mono',monospace}
+.lesson-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--radius);cursor:pointer;transition:background .15s;margin-left:8px}
+.lesson-item:hover{background:var(--surface2)}
+.lesson-item.active{background:var(--accent-light)}
+.li-check{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;color:var(--green)}
+.li-check.done{background:var(--green-light);border-color:var(--green)}
+.li-check.active-check{background:var(--accent-light);border-color:var(--accent);color:var(--accent)}
+.li-name{font-size:12px;font-weight:500;flex:1;color:var(--ink2)}
+.lesson-item.active .li-name{color:var(--accent);font-weight:600}
+.li-dur{font-size:10px;color:var(--ink3);font-family:'JetBrains Mono',monospace}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:1px;text-transform:uppercase;font-family:'JetBrains Mono',monospace;border-bottom:2px solid var(--border);background:var(--surface2)}
+.data-table td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:13px;color:var(--ink2);vertical-align:middle}
+.data-table tr:hover td{background:var(--surface2)}
+.data-table tr:last-child td{border-bottom:none}
+
+/* SEARCH */
+.search-bar{position:relative;margin-bottom:20px}
+.search-bar input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--border2);border-radius:var(--radius);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;outline:none;transition:border-color .15s;background:#fff}
+.search-bar input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,0.08)}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:14px}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:48px 24px}
+.empty-icon{font-size:40px;margin-bottom:12px}
+.empty-title{font-size:16px;font-weight:700;margin-bottom:6px}
+.empty-text{font-size:13px;color:var(--ink3);line-height:1.6;max-width:300px;margin:0 auto 20px}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:var(--radius-lg);font-size:13px;font-weight:500;box-shadow:var(--shadow-lg);z-index:999;transform:translateY(80px);opacity:0;transition:all .3s;display:flex;align-items:center;gap:8px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{background:var(--green)}
+.toast.info{background:var(--accent)}
+
+@media(max-width:900px){
+  .hero-inner,.content-grid,.lesson-layout,.products-grid,.courses-grid,.features-grid,.testi-grid,.stats-row{grid-template-columns:1fr}
+  .app-shell{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .hero-section,.features-section,.products-section,.testi-section{padding:48px 20px}
+  .site-nav{padding:0 20px}
+  .site-nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="pageLanding" class="page active">
+  <nav class="site-nav">
+    <div class="site-logo">
+      <div class="wordmark">ZUB<em>OS</em></div>
+      <div class="pill">ACADEMY</div>
+    </div>
+    <div class="site-nav-links">
+      <a href="#features">Features</a>
+      <a href="#products-section">Products</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="https://zubos.netlify.app" target="_blank">ZubOS Agency ↗</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" onclick="showPage('pageLogin')">Sign in</button>
+      <button class="btn btn-orange" onclick="showPage('pageLogin')">Get Started →</button>
+    </div>
+  </nav>
+
+  <div class="hero-section">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow"><span class="dot"></span> Now Live — ZubOS Academy</div>
+        <h1>Learn to Build<br>Apps That <span>Run Your</span><br>Business.</h1>
+        <p class="hero-desc">Frameworks, templates, and live training to help entrepreneurs automate their operations with custom web apps — taught by a builder who's done it across 7+ industries.</p>
+        <div class="hero-cta-row">
+          <button class="btn btn-orange btn-xl" onclick="showPage('pageLogin')">Start for Free →</button>
+          <button class="btn btn-ghost btn-lg" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">View Products</button>
+        </div>
+        <div class="hero-social-proof">
+          <div class="avatars">
+            <div class="av" style="background:#dbeafe;color:#1d4ed8">DM</div>
+            <div class="av" style="background:#dcfce7;color:#166534">SR</div>
+            <div class="av" style="background:#fef9c3;color:#854d0e">AT</div>
+            <div class="av" style="background:#ffe4e6;color:#9f1239">KL</div>
+          </div>
+          <span>Joined by <strong>240+</strong> business owners this month</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="app-mockup">
+          <div class="mockup-bar">
+            <div class="mockup-dot" style="background:#ff5f57"></div>
+            <div class="mockup-dot" style="background:#febc2e"></div>
+            <div class="mockup-dot" style="background:#28c840"></div>
+          </div>
+          <div class="mockup-screen">
+            <div class="mockup-header-row">
+              <div class="mockup-title">My Learning Dashboard</div>
+              <span class="badge badge-green">● Active</span>
+            </div>
+            <div class="mockup-metrics">
+              <div class="mockup-metric"><div class="mv">3</div><div class="ml">COURSES</div><div class="md">↑ Active</div></div>
+              <div class="mockup-metric"><div class="mv">68%</div><div class="ml">PROGRESS</div><div class="md">↑ 12%</div></div>
+              <div class="mockup-metric"><div class="mv">4</div><div class="ml">APPS BUILT</div><div class="md">↑ This mo.</div></div>
+            </div>
+            <div class="progress-list">
+              <div class="prog-item"><span class="prog-name">AI App Toolkit</span><div class="prog-bar"><div class="prog-fill" style="width:100%;background:var(--green)"></div></div><span class="prog-val">100%</span></div>
+              <div class="prog-item"><span class="prog-name">App Blueprint</span><div class="prog-bar"><div class="prog-fill" style="width:72%;background:var(--accent)"></div></div><span class="prog-val">72%</span></div>
+              <div class="prog-item"><span class="prog-name">App Sprint</span><div class="prog-bar"><div class="prog-fill" style="width:30%;background:var(--orange)"></div></div><span class="prog-val">30%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-card fc1"><span style="font-size:18px">🚀</span><div><div style="font-size:12px;font-weight:700">App deployed!</div><div style="font-size:11px;color:var(--ink3);font-weight:400">Cargo OS went live</div></div></div>
+        <div class="floating-card fc2"><div style="font-size:22px;margin-bottom:4px">⚡</div><div style="font-size:12px;font-weight:700;color:var(--orange)">7 days</div><div style="font-size:10px;color:var(--ink3);font-weight:400">avg. build time</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-section" id="features">
+    <div class="features-inner">
+      <div class="section-label">Why ZubOS Academy</div>
+      <h2 class="section-title">Everything You Need to Build and Ship a Business App</h2>
+      <p class="section-sub">Not theory. Real tools, real templates, and real support from someone who builds these systems every day.</p>
+      <div class="features-grid">
+        <div class="feat-card"><div class="feat-icon" style="background:#eff4ff">🤖</div><div class="feat-title">AI-Powered Build Stack</div><div class="feat-text">The exact prompts, tools, and workflows used to build 7+ live business apps in days, not months.</div></div>
+        <div class="feat-card"><div class="feat-icon" style="background:#f0fdf4">📋</div><div class="feat-title">Business-First Frameworks</div><div class="feat-text">Frameworks designed for operators, not developers. Map your ops, find automation gaps, build what matters.</div></div>
+        <div class="feat-card"><div class="feat-icon" style="background:#fff4ef">⚡</div><div class="feat-title">Live Sprint Sessions</div><div class="feat-text">Build your real business app live with expert guidance. Deploy on Sunday. Real accountability, real results.</div></div>
+        <div class="feat-card"><div class="feat-icon" style="background:#fefce8">🔗</div><div class="feat-title">Integration Recipes</div><div class="feat-text">Step-by-step guides for Stripe, Twilio, Google Sheets, WhatsApp, email, and more.</div></div>
+        <div class="feat-card"><div class="feat-icon" style="background:#fdf4ff">📊</div><div class="feat-title">Dashboard Templates</div><div class="feat-text">Pre-built UI components for tracking, reporting, and operations management — clone and customise.</div></div>
+        <div class="feat-card"><div class="feat-icon" style="background:#fff1f2">🛡️</div><div class="feat-title">30-Day Guarantee</div><div class="feat-text">Not happy? Full refund, no questions. Every product backed by a 30-day money-back guarantee.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="products-section" id="products-section">
+    <div class="products-inner">
+      <div class="section-label">Products</div>
+      <h2 class="section-title">Pick Your Entry Point</h2>
+      <p class="section-sub">Three paths to getting a custom app running your business — at every budget and skill level.</p>
+      <div class="products-grid">
+        <div class="prod-card">
+          <div class="prod-card-header">
+            <div class="prod-icon-wrap" style="background:#eff4ff">📘</div>
+            <div class="prod-name">AI App Builder Toolkit</div>
+            <p class="prod-tagline">The exact stack, prompts, and templates to build real business apps with AI — fast.</p>
+            <div class="prod-divider"></div>
+            <div class="prod-inc-title">What's Included</div>
+          </div>
+          <div class="prod-card-body">
+            <ul class="prod-inc-list">
+              <li class="prod-inc-item"><span class="check">✓</span>40+ AI prompts for app features</li>
+              <li class="prod-inc-item"><span class="check">✓</span>Tech stack selection guide</li>
+              <li class="prod-inc-item"><span class="check">✓</span>UI component templates</li>
+              <li class="prod-inc-item"><span class="check">✓</span>Integration recipes (Stripe, Twilio, etc.)</li>
+              <li class="prod-inc-item"><span class="check">✓</span>7-day launch checklist</li>
+              <li class="prod-inc-item"><span class="check">✓</span>3 real project walkthroughs</li>
+            </ul>
+            <div class="prod-price-wrap"><div><span class="prod-price">$97</span><span class="prod-price-was">$197</span></div><div class="prod-price-note">One-time · Instant download</div></div>
+            <button class="btn btn-ghost" style="width:100%" onclick="showPage('pageLogin')">Get Toolkit →</button>
+          </div>
+        </div>
+        <div class="prod-card featured">
+          <div class="prod-featured-bar">⭐ MOST POPULAR</div>
+          <div class="prod-card-header">
+            <div class="prod-icon-wrap" style="background:#fff4ef">🗺️</div>
+            <div class="prod-name">Business → App Blueprint</div>
+            <p class="prod-tagline">Map your operations and walk away with a production-ready app spec. Includes a 1:1 review call.</p>
+            <div class="prod-divider"></div>
+            <div class="prod-inc-title">What's Included</div>
+          </div>
+          <div class="prod-card-body">
+            <ul class="prod-inc-list">
+              <li class="prod-inc-item"><span class="check">✓</span>7 business mapping worksheets</li>
+              <li class="prod-inc-item"><span class="check">✓</span>Automation gap finder</li>
+              <li class="prod-inc-item"><span class="check">✓</span>Data model template</li>
+              <li class="prod-inc-item"><span class="check">✓</span>Integration planner</li>
+              <li class="prod-inc-item"><span class="check">✓</span>Developer handoff doc</li>
+              <li class="prod-inc-item"><span class="check">✓</span>Bonus: 30-min 1:1 call with Zubair</li>
+            </ul>
+            <div class="prod-price-wrap"><div><span class="prod-price">$197</span><span class="prod-price-was">$347</span></div><div class="prod-price-note">One-time · Call included</div></div>
+            <button class="btn btn-orange" style="width:100%" onclick="showPage('pageLogin')">Get Blueprint →</button>
+          </div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-card-header">
+            <div class="prod-icon-wrap" style="background:#f0fdf4">⚡</div>
+            <div class="prod-name">Done-With-You App Sprint</div>
+            <p class="prod-tagline">Build your app live over a weekend with direct support. Your app goes live on Sunday.</p>
+            <div class="prod-divider"></div>
+            <div class="prod-inc-title">What's Included</div>
+          </div>
+          <div class="prod-card-body">
+            <ul class="prod-inc-list">
+              <li class="prod-inc-item"><span class="check">✓</span>60-min pre-sprint discovery call</li>
+              <li class="prod-inc-item"><span class="check">✓</span>2-day live workshop (Sat + Sun)</li>
+              <li class="prod-inc-item"><span class="check">✓</span>Real-time code review</li>
+              <li class="prod-inc-item"><span class="check">✓</span>Live deployment session</li>
+              <li class="prod-inc-item"><span class="check">✓</span>30-day WhatsApp support</li>
+              <li class="prod-inc-item"><span class="check">✓</span>Full sprint recording</li>
+            </ul>
+            <div class="prod-price-wrap"><div><span class="prod-price">$497</span><span class="prod-price-was">$797</span></div><div class="prod-price-note">Per cohort · Limited seats</div></div>
+            <button class="btn btn-ghost" style="width:100%" onclick="showPage('pageLogin')">Join Sprint →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testi-section" id="testimonials">
+    <div class="testi-inner">
+      <div class="section-label">Reviews</div>
+      <h2 class="section-title">What Students Are Saying</h2>
+      <div class="testi-grid">
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"The AI toolkit alone saved me weeks of research. I had my first business dashboard live in 4 days. The integration recipes for Stripe are gold."</p><div class="testi-author"><div class="testi-av" style="background:#dbeafe;color:#1d4ed8">DM</div><div><div class="testi-name">David M.</div><div class="testi-role">Cargo Broker · Toronto</div></div></div></div>
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"The Blueprint workbook made me realise how much I was doing manually. Now I have a proper spec and hired a dev. Best $197 I've spent on my business."</p><div class="testi-author"><div class="testi-av" style="background:#dcfce7;color:#166534">SR</div><div><div class="testi-name">Sarah R.</div><div class="testi-role">F&B Business Owner · Calgary</div></div></div></div>
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"The Sprint was intense but worth every minute. Built a full inventory tracker for my business live. Zubair's feedback is direct and practical."</p><div class="testi-author"><div class="testi-av" style="background:#fef9c3;color:#854d0e">AT</div><div><div class="testi-name">Amara T.</div><div class="testi-role">Operations Manager · Vancouver</div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-banner">
+    <h2>Ready to Build Something Real?</h2>
+    <p>Join 240+ business owners learning to automate their operations with custom apps.</p>
+    <div class="cta-row">
+      <button class="btn btn-orange btn-xl" onclick="showPage('pageLogin')">Get Started Free →</button>
+      <button class="btn btn-ghost btn-lg" style="border-color:rgba(255,255,255,0.2);color:#fff" onclick="window.open('https://zubos.netlify.app','_blank')">Hire ZubOS Instead</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-logo"><div class="wordmark">ZUB<em>OS</em></div><div class="pill" style="margin-left:6px">ACADEMY</div></div>
+    <div class="sf-links"><a>Privacy</a><a>Terms</a><a href="https://zubos.netlify.app" target="_blank">ZubOS Agency ↗</a><a href="https://wa.me/18257353833" target="_blank">WhatsApp</a></div>
+    <div style="font-size:12px;color:var(--ink3)">© 2026 ZubOS Academy</div>
+  </footer>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="pageLogin" class="page">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="mark">ZUB<em>OS</em></div>
+        <div class="sub">Academy</div>
+      </div>
+      <h2 class="auth-title">Welcome back</h2>
+      <p class="auth-sub">Sign in to access your courses and resources.</p>
+      <div class="demo-accounts">
+        <div class="demo-title">Quick Demo Login</div>
+        <button class="demo-btn" onclick="demoLogin('student')">
+          <div><div class="demo-btn-name">👤 Student Account</div><div class="demo-btn-email">student@zubosacademy.com</div></div>
+          <span class="badge badge-blue">2 courses</span>
+        </button>
+        <button class="demo-btn" onclick="demoLogin('pro')">
+          <div><div class="demo-btn-name">⭐ Pro Account</div><div class="demo-btn-email">pro@zubosacademy.com</div></div>
+          <span class="badge badge-orange">All access</span>
+        </button>
+      </div>
+      <div class="field-group"><label>Email address</label><input type="email" placeholder="you@company.com"></div>
+      <div class="field-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;font-size:14px;margin-top:4px" onclick="handleLogin()">Sign In →</button>
+      <div class="auth-divider">or</div>
+      <button class="btn btn-ghost" style="width:100%;justify-content:center;padding:11px" onclick="showPage('pageLanding')">← Back to site</button>
+      <div class="auth-footer">No account? <a onclick="showToast('Sign up coming soon!','info')">Create one free →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- APP DASHBOARD -->
+<div id="pageApp" class="page">
+  <div class="app-shell">
+    <div class="sidebar">
+      <div class="sidebar-logo">
+        <div class="mark">ZUB<em>OS</em></div>
+        <div class="sub">Academy</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Main</div>
+        <div class="nav-item active" onclick="switchTab('dashboard',this)"><div class="ni-icon">⊞</div>Dashboard</div>
+        <div class="nav-item" onclick="switchTab('courses',this)"><div class="ni-icon">🎓</div>My Courses</div>
+        <div class="nav-item" onclick="switchTab('shop',this)"><div class="ni-icon">🛍️</div>Shop<span class="ni-badge">3</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Resources</div>
+        <div class="nav-item" onclick="switchTab('downloads',this)"><div class="ni-icon">📥</div>Downloads</div>
+        <div class="nav-item" onclick="switchTab('community',this)"><div class="ni-icon">💬</div>Community</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Account</div>
+        <div class="nav-item" onclick="switchTab('settings',this)"><div class="ni-icon">⚙️</div>Settings</div>
+        <div class="nav-item" onclick="window.open('https://zubos.netlify.app','_blank')"><div class="ni-icon">↗️</div>ZubOS Agency</div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-row">
+          <div class="user-av" id="userAv" style="background:#dbeafe;color:#1d4ed8">JS</div>
+          <div><div class="user-name" id="userName">Jane Student</div><div class="user-plan" id="userPlan">Pro Plan</div></div>
+          <div class="user-more" onclick="handleLogout()" title="Sign out">⏻</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-main">
+      <div class="app-topbar">
+        <div class="topbar-left">
+          <div class="breadcrumb"><span class="current" id="breadcrumb">Dashboard</span></div>
+        </div>
+        <div class="topbar-right">
+          <div class="icon-btn notif-dot" onclick="showToast('No new notifications','info')">🔔</div>
+          <div class="icon-btn" onclick="showToast('Help center coming soon','info')">❓</div>
+          <button class="btn btn-orange" onclick="switchTab('shop',document.querySelectorAll('.nav-item')[2])">+ Get More →</button>
+        </div>
+      </div>
+
+      <div class="app-content">
+
+        <!-- DASHBOARD -->
+        <div id="tab-dashboard">
+          <div class="page-header">
+            <div class="page-title" id="greetingTitle">Good morning, Jane 👋</div>
+            <div class="page-subtitle">Here's your learning progress at a glance.</div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-card"><div class="stat-label">Courses Enrolled</div><div class="stat-value">3</div><div class="stat-delta delta-up">↑ All active</div></div>
+            <div class="stat-card"><div class="stat-label">Avg. Progress</div><div class="stat-value">67%</div><div class="stat-delta delta-up">↑ 12% this week</div></div>
+            <div class="stat-card"><div class="stat-label">Apps Built</div><div class="stat-value">2</div><div class="stat-delta delta-up">↑ 1 this month</div></div>
+            <div class="stat-card"><div class="stat-label">Next Session</div><div class="stat-value" style="font-size:16px;margin-top:4px">Sat, Apr 5</div><div class="stat-delta"><span class="badge badge-orange">Sprint Day 1</span></div></div>
+          </div>
+          <div class="content-grid">
+            <div>
+              <div class="card">
+                <div class="card-header"><div class="card-title">Course Progress</div><span class="badge badge-blue">3 Active</span></div>
+                <div class="card-body">
+                  <div class="progress-item"><div class="pi-header"><span class="pi-name">AI App Builder Toolkit</span><span class="pi-meta">100%</span></div><div class="pi-bar"><div class="pi-fill" style="width:100%;background:var(--green)"></div></div></div>
+                  <div class="progress-item"><div class="pi-header"><span class="pi-name">Business → App Blueprint</span><span class="pi-meta">72%</span></div><div class="pi-bar"><div class="pi-fill" style="width:72%;background:var(--accent)"></div></div></div>
+                  <div class="progress-item"><div class="pi-header"><span class="pi-name">Done-With-You App Sprint</span><span class="pi-meta">30%</span></div><div class="pi-bar"><div class="pi-fill" style="width:30%;background:var(--orange)"></div></div></div>
+                </div>
+                <div class="card-footer"><button class="btn btn-ghost" onclick="switchTab('courses',document.querySelectorAll('.nav-item')[1])">View All Courses →</button></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">Recent Activity</div></div>
+              <div class="card-body" style="padding:8px 16px">
+                <div class="activity-item"><div class="act-icon" style="background:var(--green-light)">✅</div><div class="act-text"><div class="act-title">Completed Module 3</div><div class="act-sub">AI App Toolkit · Integration Recipes</div></div><div class="act-time">2h ago</div></div>
+                <div class="activity-item"><div class="act-icon" style="background:var(--accent-light)">📥</div><div class="act-text"><div class="act-title">Downloaded templates</div><div class="act-sub">Dashboard UI components pack</div></div><div class="act-time">Yesterday</div></div>
+                <div class="activity-item"><div class="act-icon" style="background:var(--orange-light)">🚀</div><div class="act-text"><div class="act-title">App deployed!</div><div class="act-sub">Budget tracker went live</div></div><div class="act-time">3 days ago</div></div>
+                <div class="activity-item"><div class="act-icon" style="background:var(--amber-light)">💬</div><div class="act-text"><div class="act-title">Sprint seat confirmed</div><div class="act-sub">April 5–6 cohort · 8 participants</div></div><div class="act-time">1 week ago</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COURSES -->
+        <div id="tab-courses" class="hidden">
+          <div class="page-header"><div class="page-title">My Courses</div><div class="page-subtitle">All your enrolled content in one place.</div></div>
+          <div id="lessonView" class="hidden">
+            <button class="btn btn-ghost" style="margin-bottom:16px" onclick="closeLessonView()">← Back to Courses</button>
+            <div class="lesson-layout">
+              <div>
+                <div class="video-player" onclick="showToast('Video playback — connect Mux to enable','info')">
+                  <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a1f36,#0f1117)"></div>
+                  <div style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+                    <div style="font-size:40px;margin-bottom:4px">🤖</div>
+                    <div class="play-btn">▶</div>
+                    <div style="font-size:12px;color:rgba(255,255,255,0.5);font-family:'JetBrains Mono',monospace;margin-top:6px">Module 2 · Lesson 3</div>
+                  </div>
+                  <div class="video-label">28:00 · Building the Shipment Object</div>
+                </div>
+                <div class="lesson-info">
+                  <div class="lesson-title">Building the Shipment Object</div>
+                  <p class="lesson-desc">Configure the core custom object in your app — tracking number, origin, destination, weight, status. This is the backbone of your logistics system.</p>
+                  <div class="lesson-tags"><span class="tag">Data Model</span><span class="tag">Custom Objects</span><span class="tag">28 min</span></div>
+                </div>
+              </div>
+              <div class="card" style="height:fit-content">
+                <div class="card-header"><div class="card-title">Course Content</div></div>
+                <div class="card-body" style="padding:8px;max-height:480px;overflow-y:auto">
+                  <div class="module-list">
+                    <div class="module-header"><span class="mh-title">Module 1 · Foundation</span><span class="mh-count">4 lessons ✓</span></div>
+                    <div class="lesson-item"><div class="li-check done">✓</div><span class="li-name">Why AI beats generic tools</span><span class="li-dur">18m</span></div>
+                    <div class="lesson-item"><div class="li-check done">✓</div><span class="li-name">Setting up your stack</span><span class="li-dur">22m</span></div>
+                    <div class="lesson-item"><div class="li-check done">✓</div><span class="li-name">Roles and permissions</span><span class="li-dur">20m</span></div>
+                    <div class="lesson-item"><div class="li-check done">✓</div><span class="li-name">Setup checklist</span><span class="li-dur">PDF</span></div>
+                    <div class="module-header"><span class="mh-title">Module 2 · Data Model</span><span class="mh-count">3 / 5</span></div>
+                    <div class="lesson-item"><div class="li-check done">✓</div><span class="li-name">Designing your data model</span><span class="li-dur">25m</span></div>
+                    <div class="lesson-item"><div class="li-check done">✓</div><span class="li-name">Core objects and fields</span><span class="li-dur">28m</span></div>
+                    <div class="lesson-item active"><div class="li-check active-check">▶</div><span class="li-name">Building the Shipment Object</span><span class="li-dur">28m</span></div>
+                    <div class="lesson-item"><div class="li-check"></div><span class="li-name">Carrier management</span><span class="li-dur">22m</span></div>
+                    <div class="lesson-item"><div class="li-check"></div><span class="li-name">Pre-built package install</span><span class="li-dur">File</span></div>
+                    <div class="module-header"><span class="mh-title">Module 3 · Automation</span><span class="mh-count">Locked 🔒</span></div>
+                    <div class="lesson-item" style="opacity:0.4"><div class="li-check"></div><span class="li-name">Flow fundamentals</span><span class="li-dur">20m</span></div>
+                    <div class="lesson-item" style="opacity:0.4"><div class="li-check"></div><span class="li-name">Auto-generate quotes</span><span class="li-dur">32m</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="coursesList">
+            <div class="courses-grid">
+              <div class="course-card" onclick="openLessonView()">
+                <div class="course-thumb" style="background:linear-gradient(135deg,#eff4ff,#dbeafe)">📘<span class="badge badge-green" style="position:absolute;top:10px;right:10px">Enrolled</span></div>
+                <div class="course-body"><div class="course-name">AI App Builder Toolkit</div><div class="course-desc">The exact prompts, stack, and templates to build real business apps with AI.</div><div class="course-meta"><div class="course-prog-wrap"><div class="course-prog-bar"><div class="course-prog-fill" style="width:100%"></div></div><span class="course-prog-label">100%</span></div><span class="badge badge-green">Complete</span></div></div>
+              </div>
+              <div class="course-card" onclick="openLessonView()">
+                <div class="course-thumb" style="background:linear-gradient(135deg,#fff4ef,#fed7aa)">🗺️<span class="badge badge-blue" style="position:absolute;top:10px;right:10px">In Progress</span></div>
+                <div class="course-body"><div class="course-name">Business → App Blueprint</div><div class="course-desc">Map your operations, find automation gaps, generate a build-ready spec.</div><div class="course-meta"><div class="course-prog-wrap"><div class="course-prog-bar"><div class="course-prog-fill" style="width:72%"></div></div><span class="course-prog-label">72%</span></div><span class="badge badge-blue">Active</span></div></div>
+              </div>
+              <div class="course-card" onclick="openLessonView()">
+                <div class="course-thumb" style="background:linear-gradient(135deg,#f0fdf4,#bbf7d0)">⚡<span class="badge badge-orange" style="position:absolute;top:10px;right:10px">Sprint</span></div>
+                <div class="course-body"><div class="course-name">Done-With-You App Sprint</div><div class="course-desc">Build your business app live over a weekend. Deploy on Sunday.</div><div class="course-meta"><div class="course-prog-wrap"><div class="course-prog-bar"><div class="course-prog-fill" style="width:30%;background:var(--orange)"></div></div><span class="course-prog-label">30%</span></div><span class="badge badge-amber">Apr 5–6</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHOP -->
+        <div id="tab-shop" class="hidden">
+          <div class="page-header"><div class="page-title">Shop</div><div class="page-subtitle">Upgrade your access or add new products.</div></div>
+          <div class="products-grid">
+            <div class="prod-card"><div class="prod-card-header"><div class="prod-icon-wrap" style="background:#eff4ff">📘</div><div class="prod-name">AI App Builder Toolkit</div><p class="prod-tagline">40+ prompts, templates, and integration recipes.</p><div class="prod-divider"></div></div><div class="prod-card-body"><div class="prod-price-wrap"><div><span class="prod-price">$97</span><span class="prod-price-was">$197</span></div><div class="prod-price-note">One-time · Instant access</div></div><button class="btn btn-ghost" style="width:100%" onclick="showToast('Stripe checkout coming soon!','info')">Get Access →</button></div></div>
+            <div class="prod-card featured"><div class="prod-featured-bar">⭐ MOST POPULAR</div><div class="prod-card-header"><div class="prod-icon-wrap" style="background:#fff4ef">🗺️</div><div class="prod-name">Business → App Blueprint</div><p class="prod-tagline">7 worksheets + automation gap finder + 1:1 call.</p><div class="prod-divider"></div></div><div class="prod-card-body"><div class="prod-price-wrap"><div><span class="prod-price">$197</span><span class="prod-price-was">$347</span></div><div class="prod-price-note">One-time · Call included</div></div><button class="btn btn-orange" style="width:100%" onclick="showToast('Stripe checkout coming soon!','info')">Get Blueprint →</button></div></div>
+            <div class="prod-card"><div class="prod-card-header"><div class="prod-icon-wrap" style="background:#f0fdf4">⚡</div><div class="prod-name">Done-With-You Sprint</div><p class="prod-tagline">Build live over a weekend. Deploy on Sunday.</p><div class="prod-divider"></div></div><div class="prod-card-body"><div class="prod-price-wrap"><div><span class="prod-price">$497</span><span class="prod-price-was">$797</span></div><div class="prod-price-note">Per cohort · Limited seats</div></div><button class="btn btn-ghost" style="width:100%" onclick="showToast('Stripe checkout coming soon!','info')">Join Sprint →</button></div></div>
+          </div>
+        </div>
+
+        <!-- DOWNLOADS -->
+        <div id="tab-downloads" class="hidden">
+          <div class="page-header"><div class="page-title">Downloads</div><div class="page-subtitle">All your purchased files and resources.</div></div>
+          <div class="search-bar"><span class="search-icon">🔍</span><input type="text" placeholder="Search downloads..." oninput="filterDownloads(this.value)"></div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Your Files</div><span class="badge badge-blue">8 files</span></div>
+            <table class="data-table" id="downloadsTable">
+              <thead><tr><th>File</th><th>Type</th><th>Course</th><th>Size</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td><strong>40 AI Prompts for App Building</strong></td><td><span class="badge badge-blue">PDF</span></td><td>AI Toolkit</td><td>2.4 MB</td><td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px" onclick="showToast('Downloading...','success')">↓ Download</button></td></tr>
+                <tr><td><strong>Tech Stack Selection Guide</strong></td><td><span class="badge badge-blue">PDF</span></td><td>AI Toolkit</td><td>1.1 MB</td><td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px" onclick="showToast('Downloading...','success')">↓ Download</button></td></tr>
+                <tr><td><strong>Dashboard UI Components</strong></td><td><span class="badge badge-amber">ZIP</span></td><td>AI Toolkit</td><td>8.7 MB</td><td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px" onclick="showToast('Downloading...','success')">↓ Download</button></td></tr>
+                <tr><td><strong>Integration Recipes Pack</strong></td><td><span class="badge badge-blue">PDF</span></td><td>AI Toolkit</td><td>3.2 MB</td><td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px" onclick="showToast('Downloading...','success')">↓ Download</button></td></tr>
+                <tr><td><strong>7-Day Launch Checklist</strong></td><td><span class="badge badge-green">PDF</span></td><td>AI Toolkit</td><td>0.8 MB</td><td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px" onclick="showToast('Downloading...','success')">↓ Download</button></td></tr>
+                <tr><td><strong>Business Mapping Worksheets</strong></td><td><span class="badge badge-orange">XLSX</span></td><td>Blueprint</td><td>1.5 MB</td><td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px" onclick="showToast('Downloading...','success')">↓ Download</button></td></tr>
+                <tr><td><strong>Data Model Template</strong></td><td><span class="badge badge-orange">XLSX</span></td><td>Blueprint</td><td>0.9 MB</td><td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px" onclick="showToast('Downloading...','success')">↓ Download</button></td></tr>
+                <tr><td><strong>Developer Handoff Doc</strong></td><td><span class="badge badge-blue">PDF</span></td><td>Blueprint</td><td>1.3 MB</td><td><button class="btn btn-ghost" style="padding:5px 12px;font-size:12px" onclick="showToast('Downloading...','success')">↓ Download</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- COMMUNITY -->
+        <div id="tab-community" class="hidden">
+          <div class="page-header"><div class="page-title">Community</div><div class="page-subtitle">Connect with other builders.</div></div>
+          <div class="empty-state"><div class="empty-icon">💬</div><div class="empty-title">Community Forum</div><p class="empty-text">Launches with the first Sprint cohort on April 5th. You're on the list!</p><button class="btn btn-primary" onclick="showToast('You\'re on the list!','success')">Notify Me →</button></div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div id="tab-settings" class="hidden">
+          <div class="page-header"><div class="page-title">Settings</div><div class="page-subtitle">Manage your account and preferences.</div></div>
+          <div class="content-grid">
+            <div class="card">
+              <div class="card-header"><div class="card-title">Profile</div></div>
+              <div class="card-body">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                  <div class="field-group"><label>First name</label><input type="text" value="Jane"></div>
+                  <div class="field-group"><label>Last name</label><input type="text" value="Student"></div>
+                  <div class="field-group" style="grid-column:1/-1"><label>Email</label><input type="email" value="student@zubosacademy.com"></div>
+                  <div class="field-group" style="grid-column:1/-1"><label>Company</label><input type="text" placeholder="Your business name"></div>
+                </div>
+                <button class="btn btn-primary" style="margin-top:16px" onclick="showToast('Profile saved!','success')">Save Changes</button>
+              </div>
+            </div>
+            <div>
+              <div class="card" style="margin-bottom:16px">
+                <div class="card-header"><div class="card-title">Current Plan</div></div>
+                <div class="card-body">
+                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+                    <div style="width:44px;height:44px;background:var(--orange-light);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:20px">⚡</div>
+                    <div><div style="font-size:15px;font-weight:700">Pro Plan</div><div style="font-size:12px;color:var(--ink3)">All 3 products · Unlimited downloads</div></div>
+                  </div>
+                  <button class="btn btn-ghost" style="width:100%" onclick="showToast('Billing portal — connect Stripe to enable','info')">Manage Billing →</button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header"><div class="card-title">Notifications</div></div>
+                <div class="card-body" style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+                  <label style="display:flex;justify-content:space-between;align-items:center"><span>New lesson alerts</span><input type="checkbox" checked></label>
+                  <label style="display:flex;justify-content:space-between;align-items:center"><span>Sprint reminders</span><input type="checkbox" checked></label>
+                  <label style="display:flex;justify-content:space-between;align-items:center"><span>Product updates</span><input type="checkbox"></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let currentUser={name:'Jane Student',initials:'JS',plan:'Pro Plan',color:'#dbeafe',textColor:'#1d4ed8'};
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function demoLogin(type){
+  if(type==='pro'){
+    currentUser={name:'Pro User',initials:'PU',plan:'Pro Plan · All Access',color:'#fff4ef',textColor:'#d4500a'};
+  } else {
+    currentUser={name:'Jane Student',initials:'JS',plan:'Student Plan · 2 Courses',color:'#dbeafe',textColor:'#1d4ed8'};
+  }
+  loginAndEnter();
+}
+
+function handleLogin(){ loginAndEnter(); }
+
+function loginAndEnter(){
+  document.getElementById('userAv').textContent=currentUser.initials;
+  document.getElementById('userAv').style.background=currentUser.color;
+  document.getElementById('userAv').style.color=currentUser.textColor;
+  document.getElementById('userName').textContent=currentUser.name;
+  document.getElementById('userPlan').textContent=currentUser.plan;
+  const h=new Date().getHours();
+  const g=h<12?'morning':h<17?'afternoon':'evening';
+  document.getElementById('greetingTitle').textContent=`Good ${g}, ${currentUser.name.split(' ')[0]} 👋`;
+  showPage('pageApp');
+  showToast(`Welcome back, ${currentUser.name.split(' ')[0]}!`,'success');
+}
+
+function handleLogout(){
+  showPage('pageLanding');
+  showToast('Signed out successfully','info');
+}
+
+function switchTab(tab,el){
+  document.querySelectorAll('#pageApp .nav-item').forEach(n=>n.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.querySelectorAll('[id^="tab-"]').forEach(t=>t.classList.add('hidden'));
+  document.getElementById('tab-'+tab).classList.remove('hidden');
+  const labels={dashboard:'Dashboard',courses:'My Courses',shop:'Shop',downloads:'Downloads',community:'Community',settings:'Settings'};
+  document.getElementById('breadcrumb').textContent=labels[tab]||tab;
+}
+
+function openLessonView(){
+  document.getElementById('coursesList').classList.add('hidden');
+  document.getElementById('lessonView').classList.remove('hidden');
+  document.getElementById('breadcrumb').textContent='My Courses › App Blueprint';
+}
+
+function closeLessonView(){
+  document.getElementById('lessonView').classList.add('hidden');
+  document.getElementById('coursesList').classList.remove('hidden');
+  document.getElementById('breadcrumb').textContent='My Courses';
+}
+
+function filterDownloads(q){
+  document.querySelectorAll('#downloadsTable tbody tr').forEach(r=>{
+    r.style.display=r.textContent.toLowerCase().includes(q.toLowerCase())?'':'none';
+  });
+}
+
+let toastTimer;
+function showToast(msg,type='info'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast '+(type||'');
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+</script>
+</body>
+</html>
